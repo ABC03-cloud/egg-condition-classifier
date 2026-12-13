@@ -1,0 +1,11 @@
+# Packages used by egg_condition_classification.ipynb (Google Colab already has most of them).
+# For an NVIDIA GPU outside Colab, install torch/torchvision from https://pytorch.org first.
+torch
+torchvision
+numpy
+pandas
+matplotlib
+Pillow
+scikit-learn
+statsmodels
+roboflow
