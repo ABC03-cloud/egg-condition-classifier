@@ -51,7 +51,9 @@ st.write("Classifies an egg's shell appearance as **Good**, **Cracked** or **Bad
 strict = st.sidebar.checkbox("Strict mode: reject images that look unlike the training photos", value=False)
 
 ex_dir = os.path.join(BASE, "examples")
-examples = sorted(os.listdir(ex_dir)) if os.path.isdir(ex_dir) else []
+if not os.path.isdir(ex_dir):
+    ex_dir = BASE          # 示例图直接放在仓库最外层时
+examples = sorted(f for f in os.listdir(ex_dir) if f.lower().endswith((".jpg", ".jpeg", ".png")))
 sources = ["Upload", "Webcam"] + (["Example images"] if examples else [])
 source = st.radio("Input source", sources, horizontal=True)
 
